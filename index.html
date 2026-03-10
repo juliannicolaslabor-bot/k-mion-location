@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K-MION Location</title>
+<meta name="description" content="Réservez votre utilitaire K-MION rapidement sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="bg-blur bg-blur-1"></div>
+<div class="bg-blur bg-blur-2"></div>
+
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <img src="assets/logo.png" alt="K-MION" class="logo">
+    <p class="hero-eyebrow">RÉSERVATION RAPIDE</p>
+    <h1>Réservez votre K-MION<br>en moins d'une minute</h1>
+    <a href="#fleet" class="cta">Réserver maintenant</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="fleet" class="fleet-section">
+    <p class="section-eyebrow">NOTRE FLOTTE</p>
+    <h2>Choisissez le véhicule adapté</h2>
+
+    <div class="fleet-grid">
+      <button class="card active" onclick="selectTruck('3m3',80,'assets/truck-3m3.png','3m³')" type="button">
+        <img src="assets/truck-3m3.png" alt="Camion 3m3">
+        <div class="card-footer">
+          <span>3m3</span>
+          <strong>80€/jour</strong>
+        </div>
+      </button>
+
+      <button class="card" onclick="selectTruck('12m3',110,'assets/truck-12m3.png','12m³')" type="button">
+        <img src="assets/truck-12m3.png" alt="Camion 12m3">
+        <div class="card-footer">
+          <span>12m3</span>
+          <strong>110€/jour</strong>
+        </div>
+      </button>
+
+      <button class="card" onclick="selectTruck('20m3',150,'assets/truck-20m3.jpeg','20m³')" type="button">
+        <img src="assets/truck-20m3.jpeg" alt="Camion 20m3">
+        <div class="card-footer">
+          <span>20m3</span>
+          <strong>150€/jour</strong>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="booking-head">
+      <div>
+        <p class="small-label">VÉHICULE SÉLECTIONNÉ</p>
+        <h3 id="selected-title">3m³</h3>
+      </div>
+      <div class="badge" id="selected-badge">3m³</div>
+    </div>
+
+    <div class="selected-visual">
+      <img id="selected-image" src="assets/truck-3m3.png" alt="Véhicule sélectionné">
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label for="vehicle">Véhicule choisi</label>
+        <input id="vehicle" value="3m3" readonly>
+      </div>
+
+      <div class="field">
+        <label for="startDate">Date du départ</label>
+        <input id="startDate" type="date" onchange="updatePrice()">
+      </div>
+
+      <div class="field">
+        <label for="startTime">Heure du départ</label>
+        <input id="startTime" type="time" onchange="updatePrice()">
+      </div>
+
+      <div class="field">
+        <label for="endDate">Date du retour</label>
+        <input id="endDate" type="date" onchange="updatePrice()">
+      </div>
+
+      <div class="field">
+        <label for="endTime">Heure du retour</label>
+        <input id="endTime" type="time" onchange="updatePrice()">
+      </div>
+
+      <div class="field">
+        <label for="name">Nom</label>
+        <input id="name" placeholder="Nom">
+      </div>
+
+      <div class="field">
+        <label for="phone">Téléphone</label>
+        <input id="phone" placeholder="Téléphone">
+      </div>
+
+      <div class="field full">
+        <label for="notes">Informations complémentaires</label>
+        <textarea id="notes" rows="4" placeholder="Informations complémentaires"></textarea>
+      </div>
+    </div>
+
+    <div class="price-box">
+      <p class="small-label">PRIX ESTIMÉ</p>
+      <div id="price" class="price">80€</div>
+      <p id="priceDetails" class="price-details">Base 1 jour • 80€ / jour</p>
+    </div>
+
+    <div class="action-grid">
+      <button class="whatsapp-btn" onclick="sendWhats()">Envoyer sur WhatsApp</button>
+      <a class="call-btn" href="tel:+33600000000">Appeler maintenant</a>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="trust-card">
+      <h3>📍 Localisation</h3>
+      <p>Saint-Ouen-l'Aumône</p>
+      <a class="map-link" href="https://maps.google.com/?q=Saint-Ouen-l'Aum%C3%B4ne" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+    </div>
+
+    <div class="trust-card">
+      <h3>⭐ Avis clients</h3>
+      <p>Service rapide, véhicules propres, réservation simple sur WhatsApp.</p>
+      <div class="reviews">
+        <div class="review">“Rapide et efficace pour mon déménagement.”</div>
+        <div class="review">“Très pratique, je recommande.”</div>
+        <div class="review">“Bon tarif et réservation facile.”</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
